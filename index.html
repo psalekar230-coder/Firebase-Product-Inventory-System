@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Inventory System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            margin: 10px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 14px 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            width: 48%;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .btn-save {
+            background-color: #28a745;
+        }
+
+        .btn-view {
+            background-color: #007bff;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #counter-status {
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        #output {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+            font-size: 14px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        th, td {
+            border: 1px solid #eee;
+            padding: 12px 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Product Inventory System</h2>
+
+    <input type="text" id="prodName" placeholder="Enter Product Name (e.g., Table)">
+    <input type="text" id="prodCategory" placeholder="Enter Category (e.g., Wood)">
+    <input type="number" id="prodPrice" placeholder="Enter Price (e.g., 5000)">
+    <input type="number" id="prodQuantity" placeholder="Enter Stock Quantity (e.g., 75)">
+
+    <div class="btn-container">
+        <button class="btn-save" onclick="saveData()">Add Item</button>
+        <button class="btn-view" onclick="showList()">Show List</button>
+    </div>
+
+    <div id="counter-status">Total items ready to show: 0</div>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+    // Live array to hold all multiple items seamlessly
+    let inventoryItems = [];
+
+    function updateCounter() {
+        document.getElementById("counter-status").innerText = `Total items ready to show: ${inventoryItems.length}`;
+    }
+
+    function saveData() {
+        const name = document.getElementById("prodName").value.trim();
+        const category = document.getElementById("prodCategory").value.trim();
+        const price = document.getElementById("prodPrice").value.trim();
+        const quantity = document.getElementById("prodQuantity").value.trim();
+
+        if (name === "" || category === "" || price === "" || quantity === "") {
+            alert("Please fill out all fields first!");
+            return;
+        }
+
+        // Pushing data cleanly to live tracking memory array
+        inventoryItems.push({
+            productName: name,
+            category: category,
+            price: price,
+            quantity: quantity
+        });
+
+        alert(`"${name}" added to the list successfully!`);
+
+        // Resets the inputs so you can instantly log your next product
+        document.getElementById("prodName").value = "";
+        document.getElementById("prodCategory").value = "";
+        document.getElementById("prodPrice").value = "";
+        document.getElementById("prodQuantity").value = "";
+
+        updateCounter();
+    }
+
+    function showList() {
+        const outputDiv = document.getElementById("output");
+
+        if (inventoryItems.length === 0) {
+            outputDiv.innerHTML = "<h3 style='text-align:center; color:#dc3545;'>Your list is empty! Add items first.</h3>";
+            return;
+        }
+
+        // Building the tabular interface structures
+        let html = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Details</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        // Generates rows matching all separate records added
+        inventoryItems.forEach((item) => {
+            html += `
+                <tr>
+                    <td><b>${item.productName}</b><br><small style="color:#666">${item.category}</small></td>
+                    <td>$${item.price}</td>
+                    <td><span class="badge">${item.quantity} pcs</span></td>
+                </tr>
+            `;
+        });
+
+        html += `</tbody></table>`;
+        outputDiv.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
